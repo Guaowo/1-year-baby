@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>一周年問答</title>
+  <style>
+    body {
+      background-color: #ffe4ec;
+      font-family: "微軟正黑體", sans-serif;
+      text-align: center;
+      padding: 60px;
+    }
+    .question-box {
+      background-color: white;
+      border-radius: 20px;
+      padding: 40px;
+      display: inline-block;
+      max-width: 600px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      font-size: 22px;
+      color: #8c4a52;
+      margin-bottom: 30px;
+    }
+    button {
+      font-size: 16px;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .response {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #633f4f;
+    }
+    .next-btn {
+      margin-top: 30px;
+      padding: 10px 16px;
+      background-color: #f794a4;
+      color: white;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="question-box">
+    <div id="question" class="question"></div>
+    <div id="options"></div>
+    <div id="response" class="response"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一題</button>
+  </div>
+
+<script>
+let questions = [
+  {
+    "question": "姐姐要跟我永遠在一起❤️",
+    "options": [
+      { "text": "要", "response": "嘻嘻 我永遠是姐姐的小狗~" },
+      { "text": "不要", "response": "內內過來! (捏)" }
+    ]
+  },
+  {
+    "question": "跟我在一起幸福嘛",
+    "options": [
+      { "text": "幸福", "response": "我會讓老婆永遠一天比一天更幸福-3-" },
+      { "text": "不幸福", "response": "小狗錯惹 姐姐打我~" }
+    ]
+  },
+  {
+    "question": "等我上大學後存好錢時機好了就去見姐姐",
+    "options": [
+      { "text": "豪呀", "response": "好期待馬上就能跟寶寶住在一起><" },
+      { "text": "不豪", "response": "明天睡醒就會看到我從寶寶衣櫥蹦出來!" }
+    ]
+  },
+  {
+    "question": "以後住在一起天天都要一起洗澡//w//",
+    "options": [
+      { "text": "當然呀", "response": "幫寶寶洗全身❤️" },
+      { "text": "滾!!!", "response": "哼 以後讓姐姐睡覺的時候爽到睡不著!" }
+    ]
+  },
+  {
+    "question": "親愛的~ 跟我結婚❤️",
+    "options": [
+      { "text": "豪~~~", "response": "親愛的老婆大人! 我永遠都會陪在妳身邊 我愛妳我愛妳我愛妳我愛妳我愛妳 寶寶一周年快樂❤️" },
+      { "text": "不豪~", "response": "我們明天再結婚~ 親愛的老婆大人! 我永遠都會陪在妳身邊 我愛妳我愛妳我愛妳我愛妳我愛妳 寶寶一周年快樂❤️" }
+    ]
+  }
+];
+
+let current = 0;
+
+function renderQuestion() {
+  let q = questions[current];
+  document.getElementById('question').innerText = q.question;
+  document.getElementById('response').innerText = '';
+  document.getElementById('options').innerHTML = '';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  q.options.forEach((opt) => {
+    let btn = document.createElement('button');
+    btn.innerText = opt.text;
+    btn.onclick = () => {
+      document.getElementById('response').innerText = opt.response;
+      document.getElementById('nextBtn').style.display = (current < questions.length - 1) ? 'inline-block' : 'none';
+    };
+    document.getElementById('options').appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    document.querySelector('.question-box').innerHTML = "<h2>遊戲結束，姐姐我愛妳！</h2>";
+  }
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
